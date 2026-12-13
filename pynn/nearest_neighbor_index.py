@@ -25,10 +25,10 @@ class NearestNeighborIndex():
 
         Internal method that returns the point that is closest to query_point.
         Args:
-            query_point (_type_): _description_
+            query_point (tuple): _description_
 
         Returns:
-           min_point (_type_): Indexed points of the argument query_point. If there are no indexed points, None is returned.
+           min_point (tuple): Indexed points of the argument query_point. If there are no indexed points, None is returned.
         """
 
 
@@ -51,12 +51,11 @@ class NearestNeighborIndex():
         Method that runs the 
 
         Args:
-            query_point (_type_): _description_
+            query_point (tuple): _description_
 
         Returns:
             _type_: The results of _find_nearest_fast 
         """
 
         # TODO implement me so this class runs much faster.
-        print(type(query_point))
         return self._find_nearest_fast(query_point)

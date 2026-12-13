@@ -27,5 +27,4 @@ def find_nearest_slow(query_point, haystack):
             min_dist = dist
             min_point = point
 
-    print(type(min_point))
     return min_point
