@@ -1,12 +1,11 @@
 import math
 
 class NearestNeighborIndex():
-    """
-    TODO give me a decent comment
+    """_summary_
 
-    NearestNeighborIndex is intended to index a set of provided points to provide fast nearest
-    neighbor lookup. For now, it is simply a stub that performs an inefficient traversal of all
-    points every time.
+        A custom object that index a set of provided points to provide fast nearest
+        neighbor lookup. For now, it is simply a stub that performs an inefficient traversal of all
+        points every time.
     """
 
     def __init__(self, points: list):
@@ -21,13 +20,17 @@ class NearestNeighborIndex():
         """
         self.points = points
 
-    def find_nearest_fast(self, query_point):
-        """
-        TODO: Re-implement me with your faster solution.
+    def _find_nearest_fast(self, query_point):
+        """_summary_
 
-        find_nearest_fast returns the point that is closest to query_point. If there are no indexed
-        points, None is returned.
+        Internal method that returns the point that is closest to query_point.
+        Args:
+            query_point (_type_): _description_
+
+        Returns:
+           min_point (_type_): Indexed points of the argument query_point. If there are no indexed points, None is returned.
         """
+
 
         min_dist = None
         min_point = None
@@ -43,9 +46,17 @@ class NearestNeighborIndex():
         return min_point
 
     def find_nearest(self, query_point):
-        """
-        TODO comment me.
+        """_summary_
+
+        Method that runs the 
+
+        Args:
+            query_point (_type_): _description_
+
+        Returns:
+            _type_: The results of _find_nearest_fast 
         """
 
         # TODO implement me so this class runs much faster.
-        return self.find_nearest_fast(query_point)
+        print(type(query_point))
+        return self._find_nearest_fast(query_point)
