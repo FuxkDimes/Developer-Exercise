@@ -1,4 +1,6 @@
 import math
+import numpy as np
+from scipy.spatial.distance import cdist
 
 class NearestNeighborIndex():
     """_summary_
