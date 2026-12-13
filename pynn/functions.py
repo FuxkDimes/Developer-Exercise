@@ -9,11 +9,11 @@ def find_nearest_slow(query_point, haystack):
     find_nearest_slow returns the point that is closest to query_point. If there are no indexed
     points, None is returned.
     Args:
-        query_point (_type_): _description_
-        haystack (_type_): _description_
+        query_point (tuple): the initial point to query.
+        haystack (list): the list of points to query against.
 
     Returns:
-        _type_: _description_
+        min_point (tuple): A tuple of the nearest neighbor.
     """
 
     min_dist = None
@@ -27,5 +27,4 @@ def find_nearest_slow(query_point, haystack):
             min_dist = dist
             min_point = point
 
-    print(type(min_point))
     return min_point
