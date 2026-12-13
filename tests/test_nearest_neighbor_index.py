@@ -4,9 +4,8 @@ import random
 import time
 import unittest
 
-from pynn import NearestNeighborIndex
-# Added this import to make the function call in line 51 cleaner.
-from pynn.functions import find_nearest_slow
+# Added this import to make the function call in line 50 cleaner.
+from pynn import NearestNeighborIndex, find_nearest_slow
 
 class NearestNeighborIndexTest(unittest.TestCase):
     def test_basic(self):
