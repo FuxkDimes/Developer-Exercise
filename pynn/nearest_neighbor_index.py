@@ -25,6 +25,7 @@ class NearestNeighborIndex():
         """_summary_
 
         Internal method that returns the point that is closest to query_point.
+
         Args:
             query_point (tuple): _description_
 
@@ -32,23 +33,27 @@ class NearestNeighborIndex():
            min_point (tuple): Indexed points of the argument query_point. If there are no indexed points, None is returned.
         """
 
+        # Setting variables as np arrays to make logic faster.
         points = np.array(self.points)
         target= np.array(query_point)
+
+        # Computes the squared Euclidean distance from every point in points to a single target point.
         dist_sq = np.sum((points - target) ** 2, axis=1)
         nearest_index = np.argmin(dist_sq)
+
+        # Returning the tuple results.
         return tuple(points[nearest_index])
 
     def find_nearest(self, query_point):
         """_summary_
 
-        Method that runs the 
+        Method that runs the local _find_nearest_fast method
 
         Args:
-            query_point (tuple): _description_
+            query_point (tuple): The point to run the nearest method on.
 
         Returns:
-            _type_: The results of _find_nearest_fast 
+            tuple: The results of _find_nearest_fast 
         """
 
-        # TODO implement me so this class runs much faster.
         return self._find_nearest_fast(query_point)
