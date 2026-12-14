@@ -3,7 +3,7 @@ This example script shows you how to run the nearest neighbor logic with determi
 """
 # Importing the necessary packages to run the code.
 import random
-from pynn.nearest_neighbor_index import NearestNeighborIndex
+from pynn.nearest_neighbor_index import NearestNeighborIndex, find_nearest_neighbor
 
 # Function to get a random point
 def rand_point():
@@ -16,6 +16,9 @@ query_points = [rand_point() for _ in range(1000)]
 # Set the object with your index points
 uut = NearestNeighborIndex(index_points)
 
+# To change the index points without creating a new object use this method.
+uut.update_points(index_points)
+
 # Establish a blank list to append into
 results = []
 
@@ -24,5 +27,9 @@ for query_point in query_points:
     # Append the results to that list.
     results.append(uut.find_nearest(query_point))
 
+# If you want to run the results without creating an object use this function and pass these parameters
+results_func = find_nearest_neighbor(index_points, query_points)
+
 # Print your results
 print(results)
+print(results_func)

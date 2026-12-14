@@ -1,6 +1,22 @@
 import math
 import numpy as np
 
+# Function to do the algorithm process of the custom object without constructing an object.
+def find_nearest_neighbor(points_list, query_points):
+    results = []
+    for query_point in query_points:
+        points = np.array(points_list)
+        target= np.array(query_point)
+
+        # Computes the squared Euclidean distance from every point in points to a single target point.
+        dist_sq = np.sum((points - target) ** 2, axis=1)
+        nearest_index = np.argmin(dist_sq)
+
+        # Returning the tuple results.
+        results.append(tuple(points[nearest_index]))
+    return results
+
+# Object to retain the initial logic if the developers want to retain the structure.
 class NearestNeighborIndex():
     """_summary_
 
@@ -57,3 +73,13 @@ class NearestNeighborIndex():
         """
 
         return self._find_nearest_fast(query_point)
+
+    def update_points(self, points: list):
+        """_summary_
+
+        Method to update the points attribute to not re-construct the object and update the attribute.
+
+        Args:
+            points (list): The list of points to update.
+        """
+        self.points = points

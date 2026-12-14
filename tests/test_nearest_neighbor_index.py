@@ -5,7 +5,7 @@ import time
 import unittest
 
 # Added this import to make the function call in line 50 cleaner.
-from pynn import NearestNeighborIndex, find_nearest_slow
+from pynn import NearestNeighborIndex, find_nearest_slow, find_nearest_neighbor
 
 class NearestNeighborIndexTest(unittest.TestCase):
     def test_basic(self):
@@ -65,4 +65,9 @@ class NearestNeighborIndexTest(unittest.TestCase):
         print(f"new time: {new_time:0.2f}sec")
         print(f"speedup: {(slow_time / new_time):0.2f}x")
 
-    # TODO: Add more test cases to ensure your index works in different scenarios
+        # TODO: Add more test cases to ensure your index works in different scenarios
+        start = time.time()
+        actual_func = find_nearest_neighbor(index_points, query_points)
+        assert actual_func == expected, f"Expected {expected}, but got {actual_func}"
+        func_time = time.time() - start
+        print(f"func speedup: {(slow_time / func_time):0.2f}x")

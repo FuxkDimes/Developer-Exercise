@@ -1,3 +1,3 @@
 
-from .nearest_neighbor_index import NearestNeighborIndex
+from .nearest_neighbor_index import NearestNeighborIndex, find_nearest_neighbor
 from .functions import find_nearest_slow
